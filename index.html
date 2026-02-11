@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Jesus Cañedo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta Premium: Midnight & Gold/Slate */
+            --primary-dark: #0f172a;
+            --primary-blue: #2563eb;
+            --bg-body: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --card-bg: #ffffff;
+            --accent-color: #3b82f6;
+            --border-color: #e2e8f0;
+            --header-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.05) 0px, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Encabezado con efecto Glassmorphism - Ajustado para ser más angosto */
+        header {
+            background-color: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Sección de Proyectos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.5), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Area de Preview Visual */
+        .preview-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background-color: #f8fafc;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-container iframe {
+            width: 1280px; 
+            height: 800px;
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: scale(0.28);
+            transform-origin: 0 0;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        /* Fallback Visual con Estética Premium */
+        .fallback-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+            width: 100%;
+            height: 100%;
+        }
+
+        .fallback-visual svg {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 6px rgba(37, 99, 235, 0.2));
+        }
+
+        .fallback-visual span {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-blue);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            flex-grow: 1;
+        }
+
+        .project-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+        }
+
+        .action-icon {
+            background: var(--bg-body);
+            color: var(--primary-blue);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .project-card:hover .action-icon {
+            background: var(--primary-blue);
+            color: white;
+            transform: rotate(-45deg);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 5rem 2rem;
+            background-color: white;
+            border-top: 1px solid var(--border-color);
+            margin-top: 6rem;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-copyright {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; gap: 1rem; }
+            .container { margin-top: 2rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>Portafolio Jesus Cañedo</h1>
+                <p class="subtitle">Repositorio de Proyectos e Implementaciones dentro de la gerencia de atención al publico</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="projects-grid" id="grid">
+            <!-- Los proyectos se cargan vía JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-logo">JESUS CAÑEDO</span>
+        <p class="footer-text">Este portal centraliza las herramientas digitales para optimizar la atención dentro del centro de atención telefónica (CAT).</p>
+        <p class="footer-copyright">&copy; 2026 Portafolio | Afore Coppel - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        const proyectos = [
+            {
+                nombre: "Proceso de autenticación EDC",
+                url: "https://gap-aforecoppel.github.io/Proceso-de-autenticaci-n-EDC/"
+            },
+            {
+                nombre: "Identificaciones validas",
+                url: "https://aforecoppel-ops.github.io/Identificaciones-Validas/"
+            },
+            {
+                nombre: "Guia utileria de servicio",
+                url: "https://aforecoppel-ops.github.io/utileria/#seccion1"
+            },
+            {
+                nombre: "Guia resolución de pensión",
+                url: "https://gap-aforecoppel.github.io/Resoluciones/"
+            },
+            {
+                nombre: "Consulta de rechazo bancario",
+                url: "https://sites.google.com/aforecoppel.com/cataforecoppel/rechazos-bancarios"
+            },
+            {
+                nombre: "Dialogo servicio al cliente VRZ",
+                url: "https://gap-aforecoppel.github.io/Servicio-al-cliente-Veracruz/"
+            },
+            {
+                nombre: "Videos NotebookLM",
+                url: "https://drive.google.com/drive/folders/1Ty1dhMFRHarKiDLVinrZDzSrv3VyYCSU"
+            },
+            {
+                nombre: "Dialogos campañas especiales",
+                url: "https://drive.google.com/drive/folders/1K-bz9zA_sEyRNzAT5aMhrdONlFYfNmdl"
+            }
+        ];
+
+        function cargarProyectos() {
+            const grid = document.getElementById('grid');
+            
+            proyectos.forEach(p => {
+                const card = document.createElement('a');
+                card.className = 'project-card';
+                card.href = p.url;
+                card.target = '_blank';
+                
+                const isRestricted = p.url.includes('google.com') || p.url.includes('drive.google.com');
+                const isDrive = p.url.includes('drive');
+
+                const iconSVG = isDrive ? 
+                    `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19L2 19L2 5L22 5L22 19Z"/><path d="M2 10L22 10"/></svg>` : 
+                    `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+
+                card.innerHTML = `
+                    <div class="preview-container">
+                        ${isRestricted ? 
+                            `<div class="fallback-visual">
+                                ${iconSVG}
+                                <span>Recurso Corporativo Seguro</span>
+                            </div>` : 
+                            `<iframe src="${p.url}" title="${p.nombre}"></iframe>`
+                        }
+                    </div>
+                    <div class="project-info">
+                        <span class="project-name">${p.nombre}</span>
+                        <div class="action-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        window.onload = cargarProyectos;
+    </script>
+</body>
+</html>
